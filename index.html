@@ -13,7 +13,7 @@
 :root{
   --bg:#f7f5f1; --card:#fffefc; --ink:#1d211e; --ink2:#676c67; --line:#e7e3db;
   --accent:#2f6b4f; --accent-soft:#e9f0eb; --warn:#7d4a18; --warn-soft:#f9eedf;
-  --bad:#9b3434; --bad-soft:#fbecea; --radius:16px; --shadow:0 1px 2px rgba(24,35,27,.035);
+  --bad:#9b3434; --bad-soft:#fbecea; --radius:var(--r-md); --shadow:0 1px 2px rgba(24,35,27,.035);
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#141614;--card:#1c1f1c;--ink:#ecefea;--ink2:#9aa09a;--line:#2d322d;
@@ -22,7 +22,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-  font:16px/1.65 "MiSans","HarmonyOS Sans SC","PingFang SC","Noto Sans SC","Microsoft YaHei UI","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  font:16px/1.65 'PingFang SC','HarmonyOS Sans SC','MiSans','Source Han Sans SC','Noto Sans SC','Microsoft YaHei UI',system-ui,-apple-system,sans-serif;
   -webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 h1,h2,h3,p{margin:0}
@@ -275,6 +275,44 @@ body.focus .focus-exit{display:flex;align-items:center}
 .tf .td{padding:0 .2em}
 .tr{border-top:1px solid currentColor;padding:0 .1em}
 .texblock{display:block;text-align:center;margin:.5em 0;white-space:normal}
+
+/* ===== UI-POLISH v1 (idempotent) ===== */
+:root{
+  /* 8px 栅格七档（方案 2.3） */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px;
+  /* 圆角阶梯（方案 2.4） */
+  --r-lg:20px; --r-md:14px; --r-sm:10px; --r-xs:8px;
+  /* 阴影单档：靠明度分层，不堆投影（方案 2.2 原则 4） */
+  --shadow:0 1px 2px rgba(0,0,0,.04);
+}
+html[data-motion="off"] .hero .amt{transform:none}
+/* 字体栈：离线可用，MiSans 有则用无则退（方案 2.3） */
+html,body{font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Source Han Sans SC","Noto Sans SC","Microsoft YaHei UI",system-ui,-apple-system,sans-serif;}
+.stat b,.amt-top b,.days b,.statrow .n,.qmeta{font-variant-numeric:tabular-nums}
+/* 抽屉圆角收到 20px（方案 2.4） */
+.sheet{border-radius:var(--r-lg) var(--r-lg) 0 0}
+/* H4 空态行动按钮 */
+.empty{display:flex;flex-direction:column;align-items:center;gap:var(--s3)}
+.empty .empty-act{display:inline-flex}
+/* H5 深色错误态更醒目 */
+@media (prefers-color-scheme:dark){
+  .opt.no{border-left:3px solid var(--bad);background:var(--bad-soft)}
+  .opt.no .key{color:var(--bad)}
+}
+/* H3 状态徽标统一色板：一处定义，三处复用 */
+.badge-state{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--r-xs);
+  border:1px solid transparent;font-weight:500}
+.badge-state.mastered{background:var(--accent-soft);color:var(--accent)}
+.badge-state.fuzzy{background:var(--warn-soft);color:var(--warn)}
+.badge-state.weak{background:var(--bad-soft);color:var(--bad)}
+/* D3 静态微倾斜：只给 hero 的装饰数字 */
+.hero .amt{transform:rotate(-1.5deg);transform-origin:left bottom}
+/* 8px 栅格收敛：杂数 10px / 18px -> 8px 档 */
+.row{gap:var(--s2)}
+.chap-h{gap:var(--s2)}
+.task{gap:var(--s3)}
+.card{padding:var(--s4) var(--s4)}
+.sheet{padding:var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom))}
 
 /* ===== UI-OPT v1 (idempotent patch) ====== */
 :root{--sunken:#efece6;--ink3:#7b7b81;--line-strong:#d8d3ca;
@@ -1263,7 +1301,7 @@ function apiCardHtml(){
     <label class="field" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="apiSyncEnabled" ${API.syncEnabled?"checked":""}><span>启用跨设备自动同步</span></label>
     <label class="field" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="apiEncrypt" ${API.encryptLocal?"checked":""}><span>本机用口令加密保存 key</span></label>
     <div class="row"><button class="btn" id="apiSave">保存并测试</button><button class="btn ghost" id="apiClear">清除 key</button></div>
-    <div class="muted" id="apiMsg" style="margin-top:6px"></div>
+    <div class="muted" id="apiMsg" style="margin-top:var(--s2)"></div>
     <div class="tip">提示词与网页版完全一致；Flash 初稿 → Pro 润色，两者均已开启思考（thinking）。CSP 仅放行 api.deepseek.com 与 *.workers.dev；自定义 endpoint 需改 CSP。</div></div>`;
 }
 async function unlockApiFromUI(){
@@ -1997,8 +2035,8 @@ function quizHtml(rec){
       const pick=st.picks&&st.picks[q.id];
       if(q.type==="text")return `<div class="quizitem"><div class="qs">${i+1}. ${rich(q.stem)}</div>
         <textarea data-quiztext="${esc(q.id)}" placeholder="写下思路或答案" ${graded?"disabled":""}>${esc(pick||"")}</textarea>
-        ${graded?`<div class="fb" style="margin-top:6px"><b>参考答案</b><br>${rich(q.ans||"")}</div>
-          <div class="selfdone" style="margin-top:6px">自评：
+        ${graded?`<div class="fb" style="margin-top:var(--s2)"><b>参考答案</b><br>${rich(q.ans||"")}</div>
+          <div class="selfdone" style="margin-top:var(--s2)">自评：
             <button class="btn sm ghost" data-quizself="${esc(q.id)}" data-level="mastered">我答对了</button>
             <button class="btn sm ghost" data-quizself="${esc(q.id)}" data-level="fuzzy">模糊</button>
             <button class="btn sm ghost" data-quizself="${esc(q.id)}" data-level="weak">我答错了</button>
@@ -2012,7 +2050,7 @@ function quizHtml(rec){
         return `<button class="qo ${cls}" data-quizpick="${esc(q.id)}" data-idx="${j}" ${graded?"disabled":""}>${"ABCDEFGH"[j]||j+1}. ${rich(o)}</button>`;
       }).join("")}</div>`;
     }).join("")}
-    ${graded?"":`<div class="row" style="margin-top:6px"><button class="btn sm" id="quizSubmit">提交检测</button></div>`}
+    ${graded?"":`<div class="row" style="margin-top:var(--s2)"><button class="btn sm" id="quizSubmit">提交检测</button></div>`}
     <div id="quizResult">${graded?quizResultHtml(items,st,rec):""}</div>
   </div>`;
 }
@@ -2181,7 +2219,7 @@ function viewToday(){
     
     ${due.map(r=>`<div class="task"><div class="chk">↻</div><div style="flex:1">
       <b>${esc(r.leafName||r.key)}</b> <span class="pill w">今天该回访</span>
-      <div class="row" style="margin-top:6px"><button class="btn sm" data-openrev="${esc(r.key)}">回到讲解并回测</button>
+      <div class="row" style="margin-top:var(--s2)"><button class="btn sm" data-openrev="${esc(r.key)}">回到讲解并回测</button>
         <button class="btn ghost sm" data-revok="${esc(r.key)}">已掌握（+3 天）</button>
         <button class="btn ghost sm" data-revno="${esc(r.key)}">没懂（明天再测）</button></div>
     </div></div>`).join("")}
@@ -2193,7 +2231,7 @@ function viewToday(){
     <div class="cell hero"><div>
       <div class="kicker">${esc(c.name)}${c.scope?(" · "+esc(c.scope)):""}</div>
       <div class="h1">今天从第 ${n.no} 章「${esc(n.title)}」开始</div>
-      <div class="muted" style="margin-top:6px">已通过 ${p.done}/${p.total} 章 · ${p.pct}%</div>
+      <div class="muted" style="margin-top:var(--s2)">已通过 ${p.done}/${p.total} 章 · ${p.pct}%</div>
     </div><div class="side">
       <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-go="drill">去做题</button>
       <button class="btn ghost" data-go="map">看考点</button></div>
@@ -2209,7 +2247,7 @@ function viewToday(){
 }
 function viewMap(){
   const c=C();
-  if(!c.chapters.length)return `<div class="empty">还没有章节。到「设置 → 配置」录入。</div>`;
+  if(!c.chapters.length)return `<div class="empty"><div>还没有章节。到「设置 → 配置」录入。</div><div class="empty-act"><button class="btn sm" data-go="me">去配置</button></div></div>`;
   return `<div class="card"><div class="h2">考点地图 · ${esc(c.name)}</div>
     </div>
   <div class="card" style="padding:4px 18px">${c.chapters.map(ch=>{
@@ -2230,7 +2268,7 @@ function viewMap(){
             ch.leaves.map((lf,i)=>`<button class="sec" data-leaf="${i}" data-chno="${ch.no}"><i>↗</i><span>${esc(lf.name)}${lf.difficulty?`<span style="opacity:.6;font-size:11px"> · ${esc(lf.difficulty)}</span>`:""}</span></button>`).join("")
           : ((ch.sections||[]).map((s,i)=>`<button class="sec" data-sec="${i}" data-chno="${ch.no}"><i>↗</i><span>${esc(s)}</span></button>`).join("")||"<div class='sec'>没有小节，去配置里补</div>")}
         <div style="margin-top:10px"><b style="font-size:14px">重点：</b><span class="muted">${esc(ch.focus||"未填写")}</span></div>
-        <div style="margin-top:6px"><span class="pill n">${esc(ch.types||"题型未填")}</span></div>
+        <div style="margin-top:var(--s2)"><span class="pill n">${esc(ch.types||"题型未填")}</span></div>
       </div></div>`}).join("")}</div>`;
 }
 /* ---------- 刷题 ---------- */
@@ -2248,7 +2286,7 @@ function viewDrill(){
     const list=roundQs(),done=roundAnswered();
     const when=S.round.started?new Date(S.round.started).toLocaleString():"";
     resume=`<div class="card resume"><div class="row"><span class="pill">未完成的一轮</span></div>
-      <div class="h2" style="margin-top:6px">继续上次进度</div>
+      <div class="h2" style="margin-top:var(--s2)">继续上次进度</div>
       <div class="muted" style="margin-top:4px">停在第 ${Math.min((S.round.i||0)+1,list.length)} / ${list.length} 题 · 已作答 ${done} 题${when?(" · 开始于 "+esc(when)):""}<br>进度已保存在本机，关闭页面也不会丢。</div>
       <div class="row" style="margin-top:12px"><button class="btn" data-resume="1">继续做题</button>
         <button class="btn ghost" data-abandon="1">放弃本轮</button></div></div>`;
@@ -2268,7 +2306,7 @@ function viewDrill(){
     </div></div>
   <div class="card"><div class="h2">选一章，开始一轮</div>
     </div>
-  <div class="card" style="padding:4px 18px">${rows||'<div class="empty">还没有章节</div>'}</div>
+  <div class="card" style="padding:4px 18px">${rows||'<div class="empty"><div>还没有章节</div><div class="empty-act"><button class="btn sm" data-go="me">去配置</button></div></div>'}</div>
   <div class="card"><button class="btn ghost" data-start="all" style="width:100%">全部章节混合抽题（共 ${qs().length} 题）</button></div>`;
 }
 function isWrongQ(q){
@@ -2407,7 +2445,7 @@ function openLeafPicker(){
     }).join("");
   }
   body.innerHTML=`<h3>按考点抽题</h3>
-    <div style="margin-top:6px">${rows||'<div class="empty">暂无可用考点</div>'}</div>
+    <div style="margin-top:var(--s2)">${rows||'<div class="empty">暂无可用考点</div>'}</div>
     <div class="row" style="margin-top:12px"><button class="btn ghost" id="lpClose" style="width:100%">关闭</button></div>`;
   document.getElementById("sheet").classList.add("on");
   document.getElementById("lpClose").onclick=closeSheet;
@@ -2506,9 +2544,9 @@ function qBody(q,pick){
     return `<div class="stem">${rich(q.stem)}</div>
       <textarea data-text="${esc(q.id)}" placeholder="写清步骤，不要只写答案；也可以拍照上传手写过程">${esc(pick||"")}</textarea>
       <div class="attach-bar">
-        <button class="btn ghost sm" data-attach="${esc(q.id)}" data-kind="camera">拍照</button>
-        <button class="btn ghost sm" data-attach="${esc(q.id)}" data-kind="media">图片 / 视频</button>
-        <button class="btn ghost sm" data-attach="${esc(q.id)}" data-kind="file">文档</button>
+        <button class="btn ghost sm" data-attach="${esc(q.id)}" data-kind="camera"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.2"/></svg> 拍照</button>
+        <button class="btn ghost sm" data-attach="${esc(q.id)}" data-kind="media"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l4.5-4.5L12 15l3-3 6 6"/><circle cx="9" cy="9.5" r="1.3"/></svg> 图片 / 视频</button>
+        <button class="btn ghost sm" data-attach="${esc(q.id)}" data-kind="file"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4Z"/><path d="M14 3v4h4"/></svg> 文档</button>
       </div>
       <div class="attach-list" id="att-${esc(q.id)}" data-att-list="${esc(q.id)}">${attHtml(q.id)}</div>`;
   }
@@ -2712,8 +2750,9 @@ function isRight(q,pick){
 const MASTERY_TEXT={mastered:"掌握",fuzzy:"模糊",weak:"不会"};
 function masteryBadge(level){
   if(!level)return "";
-  const cls=level==="mastered"?"m":(level==="fuzzy"?"f":"w");
-  return `<span class="mastery ${cls}">${MASTERY_TEXT[level]||level}</span>`;
+  const map={mastered:"mastered",fuzzy:"fuzzy",weak:"weak"};
+  const cls=map[level]||"fuzzy";
+  return `<span class="badge-state ${cls}">${MASTERY_TEXT[level]||level}</span>`;
 }
 function setMastery(qid,level){
   if(!S.mastery)S.mastery={};
@@ -2757,7 +2796,7 @@ function viewRoundResult(){
       ${!answeredQ?`<div class="skipbox">本题未作答，暂不批改；不显示参考答案与解析。
           ${r.revealed&&r.revealed[q.id]
             ?`<div class="fb" style="margin-top:8px"><b>参考答案</b><br>${q.type==="text"?rich(q.ans):ansText(q)}</div>
-              <div class="muted" style="margin-top:6px">${rich(q.why||"")}</div>`
+              <div class="muted" style="margin-top:var(--s2)">${rich(q.why||"")}</div>`
             :`<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-reveal="${esc(q.id)}">展开参考答案</button></div>`}
         </div>`
         :(q.opts?`<div class="muted" style="margin-top:8px">你的选择：${fmtPick(q,pick)}　正确答案：${ansText(q)}</div>${optWhyHtml(q)}`
@@ -2808,7 +2847,7 @@ function viewWrong(){
       ${optWhyHtml(q)}
       <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-redo="${esc(q.id)}">重做这题</button><button class="btn ghost sm" data-explainq="${esc(q.id)}">讲这道题</button></div>
       <div class="src">${esc(q.src||"")}${a.n?` · 错 ${a.n} 次`:""}</div></div>`;
-    }).join(""):`<div class="empty">这个分类下还没有题目。</div>`);
+    }).join(""):`<div class="empty"><div>这个分类下还没有题目。</div><div class="empty-act"><button class="btn sm" data-go="drill">去刷题</button></div></div>`);
 }
 /* ---------- 学习报告 ---------- */
 function viewStats(){
@@ -2912,13 +2951,13 @@ function viewMe(){
     </div>
     <div class="muted" style="margin-top:6px;font-size:12px">默认跟随系统的「减少动态效果」设置，此处可强制关闭。</div></div>
   <div class="card"><div class="h2">个人情况</div>
-    <div class="muted" style="margin-top:6px">基础：${esc(prof.basis||"未填写")}<br>目标：${esc(prof.goal||"未填写")}
+    <div class="muted" style="margin-top:var(--s2)">基础：${esc(prof.basis||"未填写")}<br>目标：${esc(prof.goal||"未填写")}
       ${prof.dailyMinutes?("<br>每日："+prof.dailyMinutes+" 分钟"):""}${prof.examDate?("<br>考试日期："+esc(prof.examDate)):""}</div>
     <div class="row" style="margin-top:10px"><button class="btn ghost" id="editProfile">编辑个人情况</button></div>
     <div class="tip">这些内容只会进入「讲解提示词」；使用 API 生成时会随提示词发送给你配置的 API 服务商。</div></div>
   ${apiCardHtml()}
   <div class="card"><div class="h2">配置</div>
-    <div class="muted" style="margin-top:6px">课程、章节、考点、题库全部来自配置。当前：${CFG.courses.length} 门课 · ${CFG.questions.length} 题。</div>
+    <div class="muted" style="margin-top:var(--s2)">课程、章节、考点、题库全部来自配置。当前：${CFG.courses.length} 门课 · ${CFG.questions.length} 题。</div>
     <div class="row" style="margin-top:10px">
       <button class="btn" id="editCfg">编辑配置 JSON</button>
       <label class="btn ghost" style="cursor:pointer">导入配置<input type="file" id="impCfg" accept=".json" hidden></label>
@@ -2937,9 +2976,9 @@ function viewMe(){
       <button class="btn ghost" id="expMedia">含附件导出</button>
       <label class="btn ghost" style="cursor:pointer">导入<input type="file" id="imp" accept=".json" hidden></label></div>
     <div class="muted" style="margin-top:8px">导出会一并包含讲解库（考点线程、检查点作答、追问、检测与回访队列）；附件图片/视频存在本机 IndexedDB，不写入普通进度导出；「含附件导出」会把媒体转成文本，文件可能很大。</div>
-    <div class="muted" style="margin-top:6px">手机上清缓存会丢记录，换机前先导出。</div></div>
+    <div class="muted" style="margin-top:var(--s2)">手机上清缓存会丢记录，换机前先导出。</div></div>
   <div class="card"><div class="h2">离线自检</div>
-    <div class="muted" style="margin-top:6px" id="oc">${offlineLines()}</div>
+    <div class="muted" style="margin-top:var(--s2)" id="oc">${offlineLines()}</div>
     <div class="row" style="margin-top:10px"><button class="btn ghost" id="ocRun">重新自检</button></div>
     <div class="muted" style="margin-top:8px">出题、判分、错题本、进度保存全部在本机完成。API 生成会发送到你配置的端点；不使用 API 时仍可断网使用。</div></div>
   <div class="card"><div class="h2">版本</div><div class="muted">${APP.version} · ${APP.date} · 单文件 · 离线核心 + 可选 API · ${esc(CFG.version||"配置未标版本")}</div></div>`;
