@@ -37,7 +37,7 @@ input,textarea,select{font:inherit;color:inherit}
 .courses::-webkit-scrollbar{display:none}
 .ctab{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
   background:var(--card);font-size:13px;white-space:nowrap;min-height:36px}
-.ctab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ctab.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:-1px}
 .bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
 main{max-width:860px;margin:0 auto;padding:24px 16px}
@@ -53,7 +53,7 @@ main{max-width:860px;margin:0 auto;padding:24px 16px}
 .pill.b{background:var(--bad-soft);color:var(--bad)}
 .pill.n{background:transparent;border:1px solid var(--line);color:var(--ink2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
-  padding:0 16px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:15px}
+  padding:0 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .btn.sm{min-height:38px;padding:0 12px;font-size:14px}
 .btn[disabled]{opacity:.45;pointer-events:none}
@@ -61,7 +61,7 @@ main{max-width:860px;margin:0 auto;padding:24px 16px}
 .task:last-child{border-bottom:none}
 .chk{flex:0 0 22px;height:22px;border-radius:6px;border:1.5px solid var(--line);margin-top:3px;
   display:flex;align-items:center;justify-content:center;font-size:13px}
-.chk.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chk.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .chap{border-bottom:1px solid var(--line)}
 .chap:last-child{border-bottom:none}
 .chap-h{display:flex;gap:10px;align-items:center;width:100%;padding:14px 0}
@@ -141,7 +141,7 @@ textarea.code{font:12.5px/1.6 Consolas,Menlo,monospace;min-height:46vh}
   border:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .amt-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:-4px}
 .amt-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.amt-quick .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.amt-quick .btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .tip{font-size:12px;color:var(--ink2);margin-top:6px}
 .err{color:var(--bad);font-size:13px;margin-top:8px;white-space:pre-wrap}
 .attach-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -162,11 +162,11 @@ textarea.code{font:12.5px/1.6 Consolas,Menlo,monospace;min-height:46vh}
 .skipbox{background:var(--warn-soft);border-radius:8px;padding:9px 11px;font-size:13px;color:var(--warn);margin-top:8px}
 .segbar{display:flex;gap:8px;margin:12px 0 4px}
 .segbar .btn{flex:1}
-.segbar .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.segbar .btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .evalbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
 .evalbar .lbl{font-size:12px;color:var(--ink2)}
 .evalbar .btn{min-height:34px;padding:0 10px;font-size:13px}
-.evalbar .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.evalbar .btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .optwhy{display:flex;flex-direction:column;gap:6px;margin-top:9px}
 .ow{display:flex;gap:8px;font-size:13px;line-height:1.55;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .ow b{flex:0 0 18px;color:var(--ink2)}
@@ -282,11 +282,11 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   opacity:.03;background-repeat:repeat;background-size:180px 180px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* 纹理不能压住正文与交互层 */
-header,main,nav,.sheet-wrap{position:relative;z-index:1}
+main{position:relative;z-index:1}
 @media (prefers-reduced-transparency:reduce){body::before{display:none}}
 @media (prefers-color-scheme:dark){body::before{opacity:.045}}
 /* E2 手势区不干扰纵向滚动 */
-.swipe-zone{touch-action:pan-y}/* 只接管横向手势 */
+.swipe-zone{touch-action:manipulation}/* 只接管横向手势 */
 
 /* ===== UI-POLISH v1 (idempotent) ===== */
 :root{
@@ -327,12 +327,12 @@ html,body{font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Source Han San
 .sheet{padding:var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom))}
 
 /* ===== UI-OPT v1 (idempotent patch) ====== */
-:root{--sunken:#efece6;--ink3:#7b7b81;--line-strong:#d8d3ca;
+:root{--sunken:#efece6;--ink3:#666a66;--line-strong:#d8d3ca;--on-accent:#fff;
   --r-lg:20px;--r-md:14px;--r-sm:10px;--r-xs:8px;
   --dur-fast:120ms;--dur:170ms;--dur-slow:240ms;
   --ease-out:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);}
 @media (prefers-color-scheme:dark){
-  :root{--sunken:#23262a;--ink3:#8f959e;--line-strong:#3a3f45;}
+  :root{--sunken:#23262a;--ink3:#8f959e;--line-strong:#3a3f45;--on-accent:#141614;}
 }
 /* P0-a 静态骨架屏 */
 .sk{pointer-events:none}
@@ -487,7 +487,6 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
   <button data-tab="today"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></i>今日</button>
   <button data-tab="map"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-1.5-1.2-3.5-1.7-6-1.5v12.5c2.5-.2 4.5.3 6 1.5 1.5-1.2 3.5-1.7 6-1.5V5.5c-2.5-.2-4.5.3-6 1.5Z"/><path d="M12 7v12.5"/></svg></i>考点</button>
   <button data-tab="drill"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5 4 20Z"/><path d="M14.5 6l3.5 3.5"/></svg></i>刷题</button>
-  <button data-tab="wrong"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></i>错题</button>
   <button data-tab="stats"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17V9M13 17V5M18 17v-5"/></svg></i>报告</button>
   <button data-tab="me"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></i>设置</button>
 </nav>
@@ -2155,7 +2154,7 @@ function openGuide(){
   <ol class="guide-steps">
     <li><span class="guide-num">1</span><div><b>选课，先看考点</b><p>顶部点你的课程。底部「考点」→ 点章节 → 点小节或考点：可以生成讲解，也可以复制提示词到 DeepSeek 网页版。</p></div></li>
     <li><span class="guide-num">2</span><div><b>去刷题，做完一轮</b><p>底部「刷题」→ 选章节（或随机 10 题 / 按考点抽题 / 错题重练 / 按难度）→ 拖题量 → 开始。每题先选答案，也可点「不会 / 模糊 / 我会（直接跳过）」。<strong>交完整轮才给答案和解析</strong>。</p></div></li>
-    <li><span class="guide-num">3</span><div><b>看结果，清错题</b><p>交卷后看对错与解析；「错题」可重做或讲题，「报告」看正确率、掌握度和薄弱考点。</p></div></li>
+    <li><span class="guide-num">3</span><div><b>看结果，清错题</b><p>交卷后看对错与解析；「刷题 → 错题本」可重做或讲题，「报告」看正确率、掌握度和薄弱考点。</p></div></li>
   </ol>
   <div class="guide-note">记录只存在这台设备的浏览器里，不会上传。换手机或清缓存前，到「设置 → 进度与附件」→「导出进度」。</div>
   <details class="guide-more"><summary>看完整指南（每个入口做什么）</summary>
@@ -2163,7 +2162,7 @@ function openGuide(){
       <p><b>今日</b>　看今天从哪章开始、三件事（读 / 讲 / 练）；「去做题」进刷题，「看考点」进考点；生成过讲解的考点会在这里回访；可「标记本章已闭卷通过」。</p>
       <p><b>考点</b>　展开章节，点小节或考点生成讲解提示词。要直接生成讲解，先在「设置」填 DeepSeek API Key（可选）；没填可复制提示词到 DeepSeek 网页版。</p>
       <p><b>刷题</b>　选章节或全部混合，也可「错题重练 / 按考点抽题 / 随机 10 题 / 按难度」；拖动条选本轮题量。一题一页；中途离开会保留进度，可「继续做题」。文字题可打字，也可拍照 / 传图片、视频、文档（附件只存本机）。</p>
-      <p><b>错题</b>　按「错题+模糊 / 不会 / 模糊 / 已掌握」筛选；每题可「重做这题」或「讲这道题」。掌握度由判分和自评更新。</p>
+      <p><b>刷题 · 错题本</b>　按「错题+模糊 / 不会 / 模糊 / 已掌握」筛选；每题可「重做这题」或「讲这道题」。掌握度由判分和自评更新。</p>
       <p><b>报告</b>　已判题、正确率、已掌握、章节正确率、掌握度、薄弱考点、错题分布、最近 7 天。</p>
       <p><b>设置</b>　个人情况；API Key / 自动同步（可选）；配置的导入、导出、编辑、恢复；「进度与附件」导出、导入（含附件可选）；离线自检；版本。</p>
     </div>
@@ -2186,6 +2185,7 @@ function maybeShowGuide(){
 }
 /* ---------- 渲染 ---------- */
 function render(){
+  if(S.tab==="wrong"){S.tab="drill";S.drillView="wrong";}
   document.getElementById("ver").textContent=CFG.courses.length+" 门课 · "+CFG.questions.length+" 题";
   const cs=document.getElementById("courses");
   cs.innerHTML=CFG.courses.map(c=>`<button class="ctab ${c.id===C().id?"on":""}" data-c="${esc(c.id)}">${esc(c.name)}</button>`).join("");
@@ -2193,7 +2193,7 @@ function render(){
   document.getElementById("progbar").style.width=progress().pct+"%";
   document.querySelectorAll("#tabbar button").forEach(b=>{
     b.classList.toggle("on",b.dataset.tab===S.tab);
-    b.onclick=()=>{S.tab=b.dataset.tab;save();render()};
+    b.onclick=()=>{if(b.dataset.tab==="drill")S.drillView=null;S.tab=b.dataset.tab;save();render()};
   });
   const v=document.getElementById("view");
   const viewFn=({today:viewToday,map:viewMap,drill:viewDrill,wrong:viewWrong,stats:viewStats,me:viewMe})[S.tab]||viewToday;
@@ -2254,6 +2254,11 @@ function viewToday(){
     <div class="cell"><div class="v">${(n.q||qs().filter(q=>q.ch===n.no).length)}</div><div class="k">本章题量</div></div>
     <div class="cell" style="grid-column:1 / -1"><div class="k">本章重点</div><div class="focus-text">${focusTxt}</div></div>
   </div>
+  <div class="card"><div class="h2">今日三件事</div>
+    <div class="muted" style="margin-bottom:6px">点方框记下完成；换设备前先到「设置」导出。</div>
+    ${items.map((it,i)=>`<div class="task"><div class="chk ${t["t"+i]?"on":""}" data-task="t${i}">${t["t"+i]?"✓":""}</div>
+      <div class="task-body"><div><b>${it[0]} · </b>${it[1]}</div>
+      <button class="btn ghost sm task-go" data-go="${it[2]}">${it[2]==="drill"?"去做题":"去考点"}</button></div></div>`).join("")}</div>
   <div class="card"><div class="row"><button class="btn ghost" data-pass="${n.no}">标记本章已闭卷通过</button></div>
     </div>`;
 }
@@ -2272,12 +2277,12 @@ function viewMap(){
       <div class="chap-b">
         ${(ch.tree&&ch.tree.length)
           ? `<div class="muted" style="font-size:12px;margin-bottom:6px">${ch.tree.length} 节（点节或节下知识点下钻）</div>`+
-            ch.tree.map((sc,i)=>`<button class="sec" data-node="s:${i}" data-chno="${ch.no}"><i>↗</i><span>${esc(sc.title)}${sc.points.length?`<span style="opacity:.6;font-size:11px"> · ${sc.points.length} 个知识点</span>`:""}</span></button>`+
+            ch.tree.map((sc,i)=>`<button class="sec" data-node="s:${i}" data-chno="${ch.no}"><i>↗</i><span>${esc(sc.title)}${sc.points.length?`<span style="font-size:11px;color:var(--ink3)"> · ${sc.points.length} 个知识点</span>`:""}</span></button>`+
               (sc.points||[]).map((pt,j)=>`<button class="sec" data-node="p:${i}:${j}" data-chno="${ch.no}" style="margin-left:16px"><i>·</i><span>${esc(pt)}</span></button>`).join("")
             ).join("")
           : (ch.leaves&&ch.leaves.length)
           ? `<div class="muted" style="font-size:12px;margin-bottom:6px">${(ch.sections||[]).length} 个小节 · ${ch.leaves.length} 个考点（点考点下钻）</div>`+
-            ch.leaves.map((lf,i)=>`<button class="sec" data-leaf="${i}" data-chno="${ch.no}"><i>↗</i><span>${esc(lf.name)}${lf.difficulty?`<span style="opacity:.6;font-size:11px"> · ${esc(lf.difficulty)}</span>`:""}</span></button>`).join("")
+            ch.leaves.map((lf,i)=>`<button class="sec" data-leaf="${i}" data-chno="${ch.no}"><i>↗</i><span>${esc(lf.name)}${lf.difficulty?`<span style="font-size:11px;color:var(--ink3)"> · ${esc(lf.difficulty)}</span>`:""}</span></button>`).join("")
           : ((ch.sections||[]).map((s,i)=>`<button class="sec" data-sec="${i}" data-chno="${ch.no}"><i>↗</i><span>${esc(s)}</span></button>`).join("")||"<div class='sec'>没有小节，去配置里补</div>")}
         <div style="margin-top:10px"><b style="font-size:14px">重点：</b><span class="muted">${esc(ch.focus||"未填写")}</span></div>
         <div style="margin-top:var(--s2)"><span class="pill n">${esc(ch.types||"题型未填")}</span></div>
@@ -2285,6 +2290,7 @@ function viewMap(){
 }
 /* ---------- 刷题 ---------- */
 function viewDrill(){
+  if(S.drillView==="wrong")return viewWrong(true);
   if(S.round&&!S.round.done&&!S.round.paused) return viewRound();
   if(S.round&&S.round.done) return viewRoundResult();
   const c=C();
@@ -2308,6 +2314,7 @@ function viewDrill(){
   return `${resume}<div class="card"><div class="h2">专项练习</div>
     <div class="row" style="margin-top:8px">
       <button class="btn ghost sm" data-wrongdrill="1" ${wrongN?"":"disabled"}>错题重练（${wrongN}）</button>
+      <button class="btn ghost sm" data-go="drill" data-drill-wrong="1">错题本（${wrongN}）</button>
       <button class="btn ghost sm" data-leafpick="1">按考点抽题</button>
       <button class="btn ghost sm" data-random="10">随机 10 题</button>
     </div>
@@ -2375,7 +2382,7 @@ function startRound(ids,count,mode){
   /* 模式只存在本轮里，不写全局：换轮时跟随弹窗当次选择，旧轮不受影响。
      缺省回落到 CFG_MODE_DEFAULT；load() 对老数据补同样的值，保证未迁移数据行为一致。 */
   S.round={ids:list.map(q=>q.id),i:0,picks:{},self:{},eval:{},revealed:{},fuzzyWait:null,done:false,paused:false,started:Date.now(),mode:mode||CFG_MODE_DEFAULT};
-  S.tab="drill";S.focus=false;save();render();window.scrollTo(0,0);
+  S.drillView=null;S.tab="drill";S.focus=false;save();render();window.scrollTo(0,0);
 }
 /* 弹窗打开时的初始模式：显式传入优先，其次上次用过的，最后默认"做题"。
    只影响下一次开轮，不改变任何进行中轮次的 mode。 */
@@ -2791,7 +2798,7 @@ function viewRoundResult(){
     <div class="muted">共 ${list.length} 题：已作答 ${answered} 题，未作答 ${unanswered} 题。自动判分 ${autoAnswered.length} 题，对 ${right} 题；主观题需自评。</div>
     ${unanswered?`<div class="skipbox">有 ${unanswered} 题未作答，本次暂不批改；其中未自评的题不计入错题，已自评“不会”的题仍按掌握度计入错题本。需要复习可展开参考答案。</div>`:""}
     <div class="row" style="margin-top:12px"><button class="btn" data-newround="1">再来一轮</button>
-      <button class="btn ghost" data-go="wrong">看错题</button>
+      <button class="btn ghost" data-go="drill" data-drill-wrong="1">看错题</button>
       <button class="btn ghost" data-wrongdrill="1" ${wrongN?"":"disabled"}>错题重练（${wrongN}）</button></div></div>
   ${list.map((q,i)=>{
     const pick=r.picks[q.id],answeredQ=canSubmit(q,pick);
@@ -2834,7 +2841,7 @@ function ansText(q){
   const idx=q.type==="multi"?q.ans:[q.ans];
   return idx.map(i=>"ABCDEFGH"[i]+". "+esc((q.opts||[])[i])).join("；");
 }
-function viewWrong(){
+function viewWrong(embedded){
   const c=C();
   const all=CFG.questions.filter(q=>q.c===c.id&&(S.answers[q.id]||S.mastery[q.id]));
   const lvl=q=>{
@@ -2847,7 +2854,7 @@ function viewWrong(){
   const show=all.filter(q=>f==="all"?(lvl(q)==="weak"||lvl(q)==="fuzzy"):lvl(q)===f);
   const cnt=k=>all.filter(q=>(k==="all"?(lvl(q)==="weak"||lvl(q)==="fuzzy"):lvl(q)===k)).length;
   const tabs=[["all","错题+模糊"],["weak","不会"],["fuzzy","模糊"],["mastered","已掌握"]];
-  return `<div class="card"><div class="h2">错题与掌握度</div>
+  return (embedded?`<div class="card"><div class="row"><button class="btn ghost sm" data-drill-back="1">← 返回刷题</button></div></div>`:"")+`<div class="card"><div class="h2">错题与掌握度</div>
     <div class="row" style="margin-top:8px">${tabs.map(t=>`<button class="btn sm ${f===t[0]?"":"ghost"}" data-wfilter="${t[0]}">${t[1]}（${cnt(t[0])}）</button>`).join("")}</div>
     </div>`+
     (show.length?show.map(q=>{
@@ -2950,7 +2957,7 @@ function viewMe(){
   const p=progress(),sq=qs(),ans=sq.filter(q=>S.answers[q.id]),ok=ans.filter(q=>S.answers[q.id].ok).length;
   const prof=CFG.profile||{};
   return `<div class="card"><div class="h2">上手指南</div>
-    <div class="muted">第一次用？三步上手；六个入口的速查也在这里。</div>
+    <div class="muted">第一次用？三步上手；五个入口的速查也在这里。</div>
     <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-guide="1">打开上手指南</button></div></div>
   <div class="card"><div class="h2">本轮数据</div>
     <div class="stat" style="margin-top:10px">
@@ -3044,33 +3051,39 @@ function openProfileEditor(){
 /* ---------- 绑定 ---------- */
 /* E2 左右滑动切题：复用 data-nav 的既有逻辑，不改 S.round.i 语义 */
 (function(){
-  var sx=0,sy=0,on=false,el=null;
-  function z(){return document.getElementById('view')}
+  var sx=0,sy=0,on=false,tid=null;
+  var SKIP='input,textarea,select,button,a,label,[contenteditable],.katex-display,.texblock,pre';
   document.addEventListener('touchstart',function(e){
+    on=false;                               /* 每次触摸先清残留状态 */
     var t=e.target;if(!t||!t.closest)return;
     if(!t.closest('[data-swipe]'))return;
     if(!S.round||S.round.done)return;
-    if(e.touches.length!==1){on=false;return}
-    sx=e.touches[0].clientX;sy=e.touches[0].clientY;on=true;el=t;
+    if(e.touches.length!==1)return;
+    if(t.closest(SKIP))return;               /* 按钮/输入框/公式横滚区不触发切题 */
+    if(window.getSelection&&String(window.getSelection()).length)return;
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;tid=e.touches[0].identifier;on=true;
   },{passive:true});
+  document.addEventListener('touchcancel',function(){on=false;tid=null;},{passive:true});
   document.addEventListener('touchend',function(e){
     if(!on)return;on=false;
     if(!S.round||S.round.done)return;
     var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+    if(tid!==null&&t.identifier!==tid)return;
     var dx=t.clientX-sx,dy=t.clientY-sy;
     if(Math.abs(dx)<64)return;                 /* 位移不够，忽略 */
     if(Math.abs(dy)>Math.abs(dx))return;       /* 纵向为主，交给滚动 */
-    var n=(S.round.ids||[]).length,ni=S.round.i+(dx<0?1:-1);
-    if(ni<0||ni>=n){return}                    /* 到头不循环，与按钮一致 */
-    S.round.fuzzyWait=null;
-    S.round.i=ni;save();render();window.scrollTo(0,0);
+    var dir=dx<0?1:-1;                         /* 左滑=下一题，与 data-nav=1 同一个按钮 */
+    var btns=document.querySelectorAll('#view [data-nav]');
+    for(var i=0;i<btns.length;i++){
+      if(+btns[i].dataset.nav===dir&&!btns[i].disabled){btns[i].click();break;}
+    }
   },{passive:true});
 })();
 function bind(v){
   v.querySelectorAll("[data-guide]").forEach(b=>b.onclick=()=>openGuide());
   const ocRun=document.getElementById("ocRun");
   if(ocRun)ocRun.onclick=()=>{const el=document.getElementById("oc");if(el)el.innerHTML=offlineLines()};
-  v.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.go;save();render()});
+  v.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.go;S.drillView=b.dataset.drillWrong?"wrong":null;save();render()});
   v.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>{const d=today();const t=S.tasks[d]||(S.tasks[d]={}),k=b.dataset.task;t[k]=!t[k];
     b.classList.toggle("on",!!t[k]);b.textContent=t[k]?"\u2713":"";
     setTimeout(save,0);});
@@ -3104,6 +3117,7 @@ function bind(v){
     openRoundSetup(qs().filter(q=>q.diff===b.dataset.diffdrill).map(q=>q.id),{title:b.dataset.diffdrill+" 难度"});
   });
   v.querySelectorAll("[data-wfilter]").forEach(b=>b.onclick=()=>{S.wrongFilter=b.dataset.wfilter;save();render()});
+  v.querySelectorAll("[data-drill-back]").forEach(b=>b.onclick=()=>{S.drillView=null;save();render();window.scrollTo(0,0)});
   v.querySelectorAll("[data-pickq]").forEach(b=>b.onclick=()=>{
     const id=b.dataset.pickq,q=qById(id);if(!q||!S.round)return;
     S.round.picks[id]=pickAnswer(q,+b.dataset.idx,S.round.picks[id]);
