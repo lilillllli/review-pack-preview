@@ -276,6 +276,18 @@ body.focus .focus-exit{display:flex;align-items:center}
 .tr{border-top:1px solid currentColor;padding:0 .1em}
 .texblock{display:block;text-align:center;margin:.5em 0;white-space:normal}
 
+/* ===== P2 v1 (idempotent: gesture + texture) ===== */
+/* T1 全站纹理层：极轻颗粒，仅视觉，不拦事件 */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:.03;background-repeat:repeat;background-size:180px 180px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 纹理不能压住正文与交互层 */
+header,main,nav,.sheet-wrap{position:relative;z-index:1}
+@media (prefers-reduced-transparency:reduce){body::before{display:none}}
+@media (prefers-color-scheme:dark){body::before{opacity:.045}}
+/* E2 手势区不干扰纵向滚动 */
+.swipe-zone{touch-action:pan-y}/* 只接管横向手势 */
+
 /* ===== UI-POLISH v1 (idempotent) ===== */
 :root{
   /* 8px 栅格七档（方案 2.3） */
@@ -2496,7 +2508,7 @@ function viewRound(){
   const mode=roundMode();
   /* 背题模式：只有"已作答"才揭示，未作答不剧透；判分只读不写，交卷仍由 finishRound 统一落库。 */
   const reciteOn=mode==="recite";
-  return `<div class="card">
+  return `<div class="card swipe-zone" data-swipe="1">
     <div class="qmeta"><span>第 ${i+1} / ${n} 题</span><span>${esc(q.diff||"")}${q.tags&&q.tags[0]?(" · "+esc(q.tags[0])):""}</span><span>已作答 ${done} 题</span></div>
     <div class="pbar"><i style="width:${Math.round((i+1)/n*100)}%"></i></div>
     ${reciteOn?"":`<div class="evalbar">
@@ -3030,6 +3042,30 @@ function openProfileEditor(){
   document.getElementById("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
 }
 /* ---------- 绑定 ---------- */
+/* E2 左右滑动切题：复用 data-nav 的既有逻辑，不改 S.round.i 语义 */
+(function(){
+  var sx=0,sy=0,on=false,el=null;
+  function z(){return document.getElementById('view')}
+  document.addEventListener('touchstart',function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    if(!t.closest('[data-swipe]'))return;
+    if(!S.round||S.round.done)return;
+    if(e.touches.length!==1){on=false;return}
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;on=true;el=t;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!on)return;on=false;
+    if(!S.round||S.round.done)return;
+    var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+    var dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)<64)return;                 /* 位移不够，忽略 */
+    if(Math.abs(dy)>Math.abs(dx))return;       /* 纵向为主，交给滚动 */
+    var n=(S.round.ids||[]).length,ni=S.round.i+(dx<0?1:-1);
+    if(ni<0||ni>=n){return}                    /* 到头不循环，与按钮一致 */
+    S.round.fuzzyWait=null;
+    S.round.i=ni;save();render();window.scrollTo(0,0);
+  },{passive:true});
+})();
 function bind(v){
   v.querySelectorAll("[data-guide]").forEach(b=>b.onclick=()=>openGuide());
   const ocRun=document.getElementById("ocRun");
